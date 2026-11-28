@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="3pW8zasSD1A6dPBBkueOe3qegQfzppPaD4yAU-E4shs">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06132f">
+  <meta name="description" content="Official website of Muhammad Haris Chishti — Naat Khuwan, Qawwal, Musician and Naat Composer from Akbarpura, Nowshera, Pakistan.">
+  <meta property="og:title" content="Muhammad Haris Chishti | Official Website">
+  <meta property="og:description" content="Explore Hamd, Naat Sharif, Manqabat, Naatia Qawwali and the latest devotional releases by Muhammad Haris Chishti.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harischishti9247-eng.github.io/">
+  <title>Muhammad Haris Chishti | Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#06132f; --navy2:#0a2050; --blue:#123c83; --blue2:#1764b4;
+      --gold:#e9c56f; --gold2:#ffdf91; --cream:#fff8e9; --muted:#c5d2e8;
+      --line:rgba(233,197,111,.35); --panel:rgba(7,25,61,.88);
+      --shadow:0 18px 48px rgba(0,0,0,.32);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--navy);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+    .wrap{width:min(1160px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(4,13,35,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:13px;color:var(--gold2);font-family:Georgia,serif;font-weight:800;letter-spacing:.5px}
+    .brand-mark{width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1.05;text-align:center;color:var(--gold);box-shadow:0 0 20px #e9c56f25}
+    .brand-name{font-size:clamp(16px,2.3vw,23px)}
+    .brand-sub{display:block;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.5px;margin-top:4px}
+    .navlinks{display:flex;align-items:center;gap:19px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+    .navlinks a:hover,.navlinks a:focus{color:var(--gold2)}
+    .hero{position:relative;overflow:hidden;padding:46px 0 54px;background:
+      radial-gradient(ellipse at 50% 0%,#2476c7 0,transparent 48%),
+      linear-gradient(125deg,#06132f 0%,#0b2b65 52%,#06132f 100%);border-bottom:1px solid var(--line)}
+    .hero:before,.hero:after{content:"۞";position:absolute;color:#f5d98c;opacity:.08;font-size:280px;pointer-events:none}
+    .hero:before{left:-65px;top:-100px}.hero:after{right:-65px;bottom:-140px}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:36px}
+    .hero-photo-wrap{position:relative;max-width:430px;margin:auto;width:100%}
+    .hero-photo{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:center top;border:2px solid var(--gold);border-radius:46% 46% 18px 18px;box-shadow:var(--shadow);background:#102a5b;display:none}
+    .photo-placeholder{aspect-ratio:4/4.2;border:1px solid var(--line);border-radius:46% 46% 18px 18px;background:linear-gradient(145deg,#123e80,#07142e);display:grid;place-items:center;color:var(--gold);font:26px Georgia,serif;text-align:center;padding:20px}
+    .hero-copy{text-align:center}
+    .kicker{color:var(--gold2);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+    h1{font:800 clamp(36px,5vw,64px)/1.08 Georgia,serif;color:var(--gold2);margin:17px 0 8px;text-shadow:0 4px 24px #0008}
+    .urdu{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(27px,4vw,42px);line-height:1.9;color:#fff;margin:3px 0 12px;direction:rtl}
+    .roleline{font:600 clamp(14px,2vw,18px) Georgia,serif;color:#fff}
+    .tagline{font-family:Georgia,serif;color:var(--gold2);font-style:italic;font-size:18px;margin:18px 0}
+    .ornament{color:var(--gold);letter-spacing:8px;margin:15px 0}
+    .hero-desc{color:var(--muted);line-height:1.8;max-width:620px;margin:14px auto 20px;font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 21px;border:1px solid var(--gold);border-radius:30px;color:var(--gold2);font-size:13px;font-weight:700;margin:5px;transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #e9c56f25}
+    .btn.primary{background:linear-gradient(120deg,#f4d98f,#d6a83e);color:#172344;border:0}
+    .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+    .stat{min-width:105px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:#06132f9c}
+    .stat b{display:block;color:var(--gold2);font:700 21px Georgia,serif}
+    .stat span{font-size:11px;color:var(--muted)}
+    section{padding:64px 0}
+    .section-head{text-align:center;margin-bottom:30px}
+    .section-head small{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:10px}
+    .section-head h2{font:700 clamp(27px,4vw,38px) Georgia,serif;color:var(--gold2);margin:10px 0}
+    .section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .categories{background:linear-gradient(180deg,#071735,#081d43)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .tile{position:relative;overflow:hidden;text-align:center;padding:25px 16px 22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#123b79,#071631);box-shadow:var(--shadow);transition:.2s}
+    .tile:hover{transform:translateY(-5px);border-color:var(--gold)}
+    .tile-symbol{width:55px;height:55px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;color:var(--gold2);font-size:27px}
+    .tile h3{font:700 19px Georgia,serif;color:var(--gold2);margin:8px 0}
+    .tile p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+    .videos{background:radial-gradient(ellipse at top,#12366c 0,transparent 55%),#06132f}
+    .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .video-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+    .video-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+    .video-title{padding:13px 14px;font-size:13px;line-height:1.55;color:#fff}
+    #status{text-align:center;color:var(--muted);padding:14px;line-height:1.7;font-size:13px}
+    .about{background:linear-gradient(135deg,#0b2552,#07152f)}
+    .about-box{max-width:900px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:#06132f9c;text-align:center;color:var(--muted);line-height:1.95;box-shadow:var(--shadow)}
+    .about-box p{margin:9px 0}
+    .about-box strong{color:var(--gold2)}
+    .platforms{background:#071832}
+    .platform-list,.social-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+    .platform-list a,.social-list a{border:1px solid var(--line);background:#0b2550;padding:12px 18px;border-radius:28px;color:var(--gold2);font-size:13px;transition:.2s}
+    .platform-list a:hover,.social-list a:hover{background:#143b79;border-color:var(--gold)}
+    .contact{background:linear-gradient(120deg,#06132f,#0b2c60)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:850px;margin:auto}
+    .contact-card{padding:23px;border:1px solid var(--line);border-radius:16px;background:#06132f9c;text-align:center}
+    .contact-card h3{font:700 21px Georgia,serif;color:var(--gold2);margin:0 0 10px}
+    .contact-card p{color:var(--muted);font-size:13px;line-height:1.7}
+    footer{padding:26px 0;text-align:center;border-top:1px solid var(--line);background:#040d22;color:var(--muted);font-size:12px;line-height:1.8}
+    footer strong{color:var(--gold2)}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:20px}.hero-photo-wrap{max-width:280px}.hero-photo,.photo-placeholder{aspect-ratio:1/1;border-radius:50%}.hero-copy{order:-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){nav{padding:12px 0;align-items:flex-start;flex-direction:column;gap:10px}.navlinks{gap:13px;font-size:12px}.brand-mark{width:43px;height:43px}.hero{padding:35px 0 42px}.hero-copy{order:0}.hero-photo-wrap{max-width:210px}.grid,.video-grid,.contact-grid{grid-template-columns:1fr}.tile{padding:22px}.about-box{padding:20px}section{padding:48px 0}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Muhammad Haris Chishti",
+    "url":"https://harischishti9247-eng.github.io/",
+    "jobTitle":["Naat Khuwan","Qawwal","Musician","Naat Composer"],
+    "sameAs":[
+      "https://youtube.com/@mharischishti",
+      "https://open.spotify.com/artist/0mz1d4IbrAmoiGDpU04UM2",
+      "https://www.facebook.com/profile.php?id=100088107461253",
+      "https://www.instagram.com/harischishti9247/",
+      "https://soundcloud.com/muhammadharischishti",
+      "https://www.tiktok.com/@harischishti12"
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark">MHC<br><small>Production</small></span>
+        <span><span class="brand-name">Muhammad Haris Chishti</span><span class="brand-sub">Naat Khuwan · Qawwal · Musician · Naat Composer</span></span>
+      </a>
+      <div class="navlinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#categories">Kalam</a><a href="#videos">Videos</a><a href="#platforms">Listen</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="hero-photo-wrap">
+        <div class="photo-placeholder" id="photoPlaceholder">Muhammad<br>Haris Chishti</div>
+        <img id="profile" class="hero-photo" alt="Muhammad Haris Chishti">
+      </div>
+      <div class="hero-copy">
+        <div class="kicker">Official Artist Website</div>
+        <h1>Muhammad Haris Chishti</h1>
+        <div class="urdu" lang="ur">محمد حارث چشتی</div>
+        <div class="roleline">Naat Khuwan · Qawwal · Musician · Naat Composer</div>
+        <div class="ornament">✦ ━━━━━ ۞ ━━━━━ ✦</div>
+        <div class="tagline">Islamic Art · Peace · Love</div>
+        <p class="hero-desc">Welcome to the official website of Muhammad Haris Chishti. Explore Hamd, Naat Sharif, Manqabat, Naatia Qawwali and Sufi Kalam.</p>
+        <div class="stats" id="stats" style="display:none">
+          <div class="stat"><b id="subs">—</b><span>Subscribers</span></div>
+          <div class="stat"><b id="views">—</b><span>Channel Views</span></div>
+          <div class="stat"><b id="count">—</b><span>Videos</span></div>
+        </div>
+        <a class="btn primary" href="#videos">▶ Watch Videos</a>
+        <a class="btn" href="https://youtube.com/@mharischishti" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="section-head"><small>Artist Profile</small><h2>About Muhammad Haris Chishti</h2></div>
+      <div class="about-box">
+        <p><strong>Muhammad Haris Chishti</strong> is a Pakistani Naat Khuwan, Qawwal, Musician and Naat Composer from Akbarpura, Nowshera, Khyber Pakhtunkhwa, Pakistan.</p>
+        <p>His artistic work includes Naat Sharif, Hamd-e-Bari Ta'ala, Manqabat-e-Auliya, Naatia Qawwali and Sufi Kalam.</p>
+        <p>He performs in Urdu, Pashto, Punjabi, Arabic and Persian, sharing devotional poetry and performances with listeners around the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="wrap">
+      <div class="section-head"><small>Explore the Collection</small><h2>Our Kalam Categories</h2><p>Devotional poetry and performances in different languages.</p></div>
+      <div class="grid">
+        <article class="tile"><div class="tile-symbol">۞</div><h3>Hamd-e-Bari Ta'ala</h3><p>Praises and glorification of Allah Almighty.</p></article>
+        <article class="tile"><div class="tile-symbol">ﷺ</div><h3>Naat Sharif</h3><p>Urdu, Pashto, Punjabi, Arabic and Persian naats.</p></article>
+        <article class="tile"><div class="tile-symbol">✦</div><h3>Manqabat-e-Auliya</h3><p>Devotional tributes and spiritual poetry.</p></article>
+        <article class="tile"><div class="tile-symbol">♫</div><h3>Naatia Qawwali</h3><p>Traditional devotional performances and qawwali.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <div class="section-head"><small>Watch & Listen</small><h2>Latest Videos</h2><p>Public videos from the official YouTube channel.</p></div>
+      <div id="status">YouTube videos will appear here when the YouTube Data API key is added in the website code.</div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div style="text-align:center"><button id="more" class="btn" style="display:none;background:transparent;cursor:pointer" type="button">Load More Videos</button></div>
+    </div>
+  </section>
+
+  <section class="platforms" id="platforms">
+    <div class="wrap">
+      <div class="section-head"><small>Music & Streaming</small><h2>Listen on Digital Platforms</h2><p>Find the official artist profiles and releases.</p></div>
+      <div class="platform-list">
+        <a href="https://open.spotify.com/artist/0mz1d4IbrAmoiGDpU04UM2" target="_blank" rel="noopener">♫ Spotify</a>
+        <a href="https://youtube.com/@mharischishti" target="_blank" rel="noopener">▶ YouTube</a>
+        <a href="https://soundcloud.com/muhammadharischishti" target="_blank" rel="noopener">SoundCloud</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head"><small>Stay Connected</small><h2>Follow & Contact</h2><p>Follow the official pages for new kalam, videos and updates.</p></div>
+      <div class="social-list" style="margin-bottom:25px">
+        <a href="https://youtube.com/@mharischishti" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/artist/0mz1d4IbrAmoiGDpU04UM2" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.facebook.com/profile.php?id=100088107461253" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/harischishti9247/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@harischishti12" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://soundcloud.com/muhammadharischishti" target="_blank" rel="noopener">SoundCloud</a>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Artist Location</h3><p>Akbarpura, Nowshera<br>Khyber Pakhtunkhwa, Pakistan</p></div>
+        <div class="contact-card"><h3>Mehfil & Booking</h3><p>For mehfil, naat performance and booking enquiries, please contact through the official social media pages.</p><a class="btn primary" href="https://www.facebook.com/profile.php?id=100088107461253" target="_blank" rel="noopener">Contact on Facebook</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> <strong>Muhammad Haris Chishti</strong> · Official Artist Website<br><span style="color:var(--gold)">Peace · Love · Spirituality</span></footer>
+
+<script>
+  // Add your YouTube Data API v3 key below to enable automatic channel stats and video loading.
+  const YOUTUBE_API_KEY = "PASTE_YOUR_YOUTUBE_API_KEY_HERE";
+  const HANDLE = "@mharischishti";
+  let nextPageToken = null;
+  let uploadsPlaylistId = null;
+  const $ = id => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
+
+  const formatNumber = value => Number(value || 0).toLocaleString();
+
+  async function api(url) {
+    const response = await fetch(url);
+    const data = await response.json();
+    if (!response.ok || data.error) {
+      throw new Error(data.error?.message || "YouTube API request failed.");
+    }
+    return data;
+  }
+
+  async function loadChannel() {
+    const params = new URLSearchParams({
+      part: "snippet,statistics,brandingSettings,contentDetails",
+      forHandle: HANDLE,
+      key: YOUTUBE_API_KEY
+    });
+    const data = await api("https://www.googleapis.com/youtube/v3/channels?" + params);
+    if (!data.items || !data.items.length) throw new Error("YouTube channel not found. Check the channel handle and API key.");
+
+    const channel = data.items[0];
+    const snippet = channel.snippet || {};
+    const statistics = channel.statistics || {};
+    const avatar = snippet.thumbnails?.high?.url || snippet.thumbnails?.default?.url;
+
+    if (avatar) {
+      $("profile").src = avatar;
+      $("profile").style.display = "block";
+      $("photoPlaceholder").style.display = "none";
+    }
+
+    $("subs").textContent = formatNumber(statistics.subscriberCount);
+    $("views").textContent = formatNumber(statistics.viewCount);
+    $("count").textContent = formatNumber(statistics.videoCount);
+    $("stats").style.display = "flex";
+    uploadsPlaylistId = channel.contentDetails?.relatedPlaylists?.uploads;
+  }
+
+  function durationInSeconds(duration) {
+    const match = duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+    if (!match) return 0;
+    return Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0);
+  }
+
+  async function loadPage() {
+    if (!uploadsPlaylistId) return;
+
+    const playlistParams = new URLSearchParams({
+      part: "snippet",
+      maxResults: "50",
+      playlistId: uploadsPlaylistId,
+      key: YOUTUBE_API_KEY
+    });
+    if (nextPageToken) playlistParams.set("pageToken", nextPageToken);
+
+    const playlist = await api("https://www.googleapis.com/youtube/v3/playlistItems?" + playlistParams);
+    const ids = (playlist.items || []).map(item => item.snippet?.resourceId?.videoId).filter(Boolean);
+
+    if (ids.length) {
+      const videoParams = new URLSearchParams({
+        part: "contentDetails,snippet",
+        id: ids.join(","),
+        key: YOUTUBE_API_KEY
+      });
+      const videoData = await api("https://www.googleapis.com/youtube/v3/videos?" + videoParams);
+      const videoInfo = {};
+      (videoData.items || []).forEach(video => {
+        videoInfo[video.id] = {
+          seconds: durationInSeconds(video.contentDetails.duration),
+          live: video.snippet.liveBroadcastContent
+        };
+      });
+
+      for (const item of (playlist.items || [])) {
+        const id = item.snippet?.resourceId?.videoId;
+        const info = videoInfo[id];
+        // Keep regular videos longer than 3 minutes; omit Shorts and live streams.
+        if (!info || info.seconds <= 180 || info.live !== "none") continue;
+
+        const card = document.createElement("article");
+        card.className = "video-card";
+
+        const frame = document.createElement("iframe");
+        frame.loading = "lazy";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+        frame.title = item.snippet.title || "Muhammad Haris Chishti video";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+
+        const title = document.createElement("div");
+        title.className = "video-title";
+        title.textContent = item.snippet.title || "Untitled video";
+
+        card.append(frame, title);
+        $("videoGrid").append(card);
+      }
+    }
+
+    nextPageToken = playlist.nextPageToken || null;
+    $("more").style.display = nextPageToken ? "inline-flex" : "none";
+    $("status").textContent = "Showing public channel videos. Shorts and live streams are filtered out.";
+  }
+
+  async function start() {
+    if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === "PASTE_YOUR_YOUTUBE_API_KEY_HERE") {
+      $("status").textContent = "YouTube video loading is ready. Add your YouTube Data API v3 key in the code to show live channel statistics and videos automatically.";
+      return;
+    }
+    $("status").textContent = "Connecting to the official YouTube channel…";
+    try {
+      await loadChannel();
+      await loadPage();
+    } catch (error) {
+      $("status").textContent = "Could not load YouTube content: " + error.message;
+    }
+  }
+
+  $("more").addEventListener("click", async () => {
+    $("more").disabled = true;
+    try {
+      await loadPage();
+    } catch (error) {
+      $("status").textContent = error.message;
+    } finally {
+      $("more").disabled = false;
+    }
+  });
+
+  start();
+</script>
+</body>
+</html>
