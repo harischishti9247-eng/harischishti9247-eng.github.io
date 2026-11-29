@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://harischishti9247-eng.github.io/sitemap.xml
