@@ -52,7 +52,54 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
 <footer>© <span id="year"></span> <strong>Muhammad Haris Chishti</strong>. All Rights Reserved.<br>Designed with ♥ for Islamic Art & Music<br><span style="color:var(--gold2)">Peace · Love · Spirituality</span></footer>
 <script>
  
-const YOUTUBE_API_KEY = "AIzaSyD0H_WjJSuzYfiHEkg8rdxlgTATJB8RsSY";
+const YOUTUBE_API_KEY = "AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc";
+const HANDLE = "@mharischishti";
+
+let nextPageToken = null;
+let uploadsPlaylistId = null;
+let loading = false;
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+const formatNumber = n => Number(n || 0).toLocaleString();
+
+async function api(url) {
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error?.message || "YouTube API Error");
+  }
+
+  return data;
+}
+
+async function loadChannel() {
+  const params = new URLSearchParams({
+    part: "snippet,statistics,contentDetails",
+    forHandle: HANDLE,
+    key: YOUTUBE_API_KEY
+  });
+
+  const data = await api(
+    "https://www.googleapis.com/youtube/v3/channels?" + params
+  );
+
+  if (!data.items || !data.items.length) {
+    throw new Error("YouTube channel not found.");
+  }
+
+  const channel = data.items[0];
+  const stats = channel.statistics;
+  const avatar = channel.snippet.thumbnails.high.url;
+
+  $("profile").src = avatar;
+  $("profile").style.display = "block";
+  $("photoPlaceholder").style.display = "none";
+ 
+const YOUTUBE_API_KEY = "AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc";
 const HANDLE = "@mharischishti";
 
 let nextPageToken = null;
@@ -236,7 +283,7 @@ async function loadPage() {
 async function start() {
   if (
     !YOUTUBE_API_KEY ||
-    YOUTUBE_API_KEY.includes("AIzaSyD0H_WjJSuzYfiHEkg8rdxlgTATJB8RsSY")
+    YOUTUBE_API_KEY.includes("PASTE_YOUR")
   ) {
     $("status").textContent =
       "Please add your YouTube API Key.";
@@ -258,12 +305,6 @@ async function start() {
 $("more").addEventListener("click", loadPage);
 
 start();
-
-  <nav style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
-    <a href="privacy-policy.html" style="color:white;">Privacy Policy</a>
-    <a href="terms-and-conditions.html" style="color:white;">Terms & Conditions</a>
-    <a href="disclaimer.html" style="color:white;">Disclaimer</a>
-  </nav>
 
   <p style="font-size:13px;margin-top:18px;">
     © 2026 Muhammad Haris Chishti. All Rights Reserved.
