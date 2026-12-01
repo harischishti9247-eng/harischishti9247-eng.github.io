@@ -76,7 +76,7 @@ async function loadPage(){
  }}
  nextPageToken=list.nextPageToken||null;$("more").style.display=nextPageToken?"inline-flex":"none";$("status").textContent="Showing public videos longer than 3 minutes. Shorts and live streams are filtered out.";
 }
-async function start(){if(!YOUTUBE_API_KEY||YOUTUBE_API_KEY==="PASTE_YOUR_YOUTUBE_API_KEY_HERE"){$("status").textContent="Your website design is ready. Add a valid YouTube Data API v3 key to display live channel statistics and automatic video thumbnails.";return}
+async function start(){if(!YOUTUBE_API_KEY||YOUTUBE_API_KEY==="AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc"){$("status").textContent="Your website design is ready. Add a valid YouTube Data API v3 key to display live channel statistics and automatic video thumbnails.";return}
  $("status").textContent="Loading official YouTube channel…";try{await loadChannel();await loadPage()}catch(e){$("status").textContent="Could not load YouTube content: "+e.message}}
 $("more").addEventListener("click",async()=>{ $("more").disabled=true;try{await loadPage()}catch(e){$("status").textContent=e.message}finally{$("more").disabled=false}});
 start();
