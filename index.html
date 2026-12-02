@@ -51,264 +51,34 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
 </main>
 <footer>© <span id="year"></span> <strong>Muhammad Haris Chishti</strong>. All Rights Reserved.<br>Designed with ♥ for Islamic Art & Music<br><span style="color:var(--gold2)">Peace · Love · Spirituality</span></footer>
 <script>
- 
-const YOUTUBE_API_KEY = "AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc";
-const HANDLE = "@mharischishti";
-
-let nextPageToken = null;
-let uploadsPlaylistId = null;
-let loading = false;
-
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
-
-const formatNumber = n => Number(n || 0).toLocaleString();
-
-async function api(url) {
-  const response = await fetch(url);
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-    throw new Error(data.error?.message || "YouTube API Error");
-  }
-
-  return data;
+const YOUTUBE_API_KEY="AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc",HANDLE="@mharischishti";
+let nextPageToken=null,uploadsPlaylistId=null;const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+const formatNumber=v=>Number(v||0).toLocaleString();
+async function api(url){const r=await fetch(url),d=await r.json();if(!r.ok||d.error)throw new Error(d.error?.message||"YouTube API request failed.");return d}
+async function loadChannel(){
+ const p=new URLSearchParams({part:"snippet,statistics,contentDetails",forHandle:HANDLE,key:YOUTUBE_API_KEY});
+ const d=await api("https://www.googleapis.com/youtube/v3/channels?"+p);if(!d.items?.length)throw new Error("Channel not found. Check handle and API key.");
+ const c=d.items[0],s=c.snippet||{},st=c.statistics||{},avatar=s.thumbnails?.high?.url||s.thumbnails?.default?.url;
+ if(avatar){$("profile").src=avatar;$("profile").style.display="block";$("photoPlaceholder").style.display="none";$("aboutPhoto").src=avatar;$("aboutPhoto").style.display="block";$("aboutPhotoPlaceholder").style.display="none"}
+ $("subs").textContent=formatNumber(st.subscriberCount);$("views").textContent=formatNumber(st.viewCount);$("count").textContent=formatNumber(st.videoCount);$("stats").style.display="flex";uploadsPlaylistId=c.contentDetails?.relatedPlaylists?.uploads;
 }
-
-async function loadChannel() {
-  const params = new URLSearchParams({
-    part: "snippet,statistics,contentDetails",
-    forHandle: HANDLE,
-    key: YOUTUBE_API_KEY
-  });
-
-  const data = await api(
-    "https://www.googleapis.com/youtube/v3/channels?" + params
-  );
-
-  if (!data.items || !data.items.length) {
-    throw new Error("YouTube channel not found.");
-  }
-
-  const channel = data.items[0];
-  const stats = channel.statistics;
-  const avatar = channel.snippet.thumbnails.high.url;
-
-  $("profile").src = avatar;
-  $("profile").style.display = "block";
-  $("photoPlaceholder").style.display = "none";
-const HANDLE = "@mharischishti";
-
-let nextPageToken = null;
-let uploadsPlaylistId = null;
-let loading = false;
-
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
-
-const formatNumber = n => Number(n || 0).toLocaleString();
-
-async function api(url) {
-  const response = await fetch(url);
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-    throw new Error(data.error?.message || "YouTube API Error");
-  }
-
-  return data;
+function seconds(d){const m=d.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):0}
+async function loadPage(){
+ if(!uploadsPlaylistId)return;const p=new URLSearchParams({part:"snippet",maxResults:"50",playlistId:uploadsPlaylistId,key:YOUTUBE_API_KEY});if(nextPageToken)p.set("pageToken",nextPageToken);
+ const list=await api("https://www.googleapis.com/youtube/v3/playlistItems?"+p),ids=(list.items||[]).map(x=>x.snippet?.resourceId?.videoId).filter(Boolean);
+ if(ids.length){const q=new URLSearchParams({part:"contentDetails,snippet",id:ids.join(","),key:YOUTUBE_API_KEY}),data=await api("https://www.googleapis.com/youtube/v3/videos?"+q),info={};
+ (data.items||[]).forEach(v=>info[v.id]={duration:seconds(v.contentDetails.duration),live:v.snippet.liveBroadcastContent});
+ for(const item of list.items||[]){const id=item.snippet?.resourceId?.videoId,meta=info[id];if(!meta||meta.duration<=180||meta.live!=="none")continue;
+ const card=document.createElement("article");card.className="video-card";const a=document.createElement("a");a.className="video-thumb";a.href="https://www.youtube.com/watch?v="+encodeURIComponent(id);a.target="_blank";a.rel="noopener";
+ const img=document.createElement("img");img.loading="lazy";img.src="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";img.alt=item.snippet.title||"Video thumbnail";
+ const play=document.createElement("span");play.className="play";play.textContent="▶";a.append(img,play);const title=document.createElement("div");title.className="video-title";title.textContent=item.snippet.title||"Untitled video";card.append(a,title);$("videoGrid").append(card);
+ }}
+ nextPageToken=list.nextPageToken||null;$("more").style.display=nextPageToken?"inline-flex":"none";$("status").textContent="Showing public videos longer than 3 minutes. Shorts and live streams are filtered out.";
 }
-
-async function loadChannel() {
-  const params = new URLSearchParams({
-    part: "snippet,statistics,contentDetails",
-    forHandle: HANDLE,
-    key: YOUTUBE_API_KEY
-  });
-
-  const data = await api(
-    "https://www.googleapis.com/youtube/v3/channels?" + params
-  );
-
-  if (!data.items || !data.items.length) {
-    throw new Error("YouTube channel not found.");
-  }
-
-  const channel = data.items[0];
-  const stats = channel.statistics;
-  const avatar = channel.snippet.thumbnails.high.url;
-
-  $("profile").src = avatar;
-  $("profile").style.display = "block";
-  $("photoPlaceholder").style.display = "none";
-
-  $("aboutPhoto").src = avatar;
-  $("aboutPhoto").style.display = "block";
-  $("aboutPhotoPlaceholder").style.display = "none";
-
-  $("subs").textContent = formatNumber(stats.subscriberCount);
-  $("views").textContent = formatNumber(stats.viewCount);
-  $("count").textContent = formatNumber(stats.videoCount);
-
-  $("stats").style.display = "flex";
-
-  uploadsPlaylistId =
-    channel.contentDetails.relatedPlaylists.uploads;
-}
-
-function getSeconds(duration) {
-  const match = duration.match(
-    /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/
-  );
-
-  if (!match) return 0;
-
-  return Number(match[1] || 0) * 3600 +
-         Number(match[2] || 0) * 60 +
-         Number(match[3] || 0);
-}
-
-async function loadPage() {
-  if (!uploadsPlaylistId || loading) return;
-
-  loading = true;
-  $("more").disabled = true;
-
-  try {
-    const params = new URLSearchParams({
-      part: "snippet",
-      maxResults: "50",
-      playlistId: uploadsPlaylistId,
-      key: YOUTUBE_API_KEY
-    });
-
-    if (nextPageToken) {
-      params.set("pageToken", nextPageToken);
-    }
-
-    const playlist = await api(
-      "https://www.googleapis.com/youtube/v3/playlistItems?" + params
-    );
-
-    const ids = playlist.items
-      .map(item => item.snippet.resourceId.videoId)
-      .filter(Boolean);
-
-    if (ids.length) {
-      const videoParams = new URLSearchParams({
-        part: "snippet,contentDetails",
-        id: ids.join(","),
-        key: YOUTUBE_API_KEY
-      });
-
-      const videos = await api(
-        "https://www.googleapis.com/youtube/v3/videos?" + videoParams
-      );
-
-      const info = new Map(
-        videos.items.map(video => [
-          video.id,
-          video
-        ])
-      );
-
-      let added = 0;
-
-      for (const item of playlist.items) {
-        if (added >= 8) break;
-
-        const id = item.snippet.resourceId.videoId;
-        const video = info.get(id);
-
-        if (!video) continue;
-
-        const duration = getSeconds(
-          video.contentDetails.duration
-        );
-
-        if (
-          duration <= 180 ||
-          video.snippet.liveBroadcastContent !== "none"
-        ) continue;
-
-        const card = document.createElement("article");
-        card.className = "video-card";
-
-        const link = document.createElement("a");
-        link.className = "video-thumb";
-        link.href = "https://www.youtube.com/watch?v=" + id;
-        link.target = "_blank";
-        link.rel = "noopener";
-
-        const img = document.createElement("img");
-        img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-        img.alt = video.snippet.title;
-        img.loading = "lazy";
-
-        const play = document.createElement("span");
-        play.className = "play";
-        play.textContent = "▶";
-
-        link.append(img, play);
-
-        const title = document.createElement("div");
-        title.className = "video-title";
-        title.textContent = video.snippet.title;
-
-        card.append(link, title);
-        $("videoGrid").append(card);
-
-        added++;
-      }
-    }
-
-    nextPageToken = playlist.nextPageToken || null;
-
-    $("more").style.display =
-      nextPageToken ? "inline-flex" : "none";
-
-    $("status").textContent =
-      "Latest public videos loaded successfully.";
-
-  } finally {
-    loading = false;
-    $("more").disabled = false;
-  }
-}
-
-async function start() {
-  if (
-    !YOUTUBE_API_KEY ||
-    YOUTUBE_API_KEY.includes("PASTE_YOUR")
-  ) {
-    $("status").textContent =
-      "Please add your YouTube API Key.";
-    return;
-  }
-
-  $("status").textContent =
-    "Loading YouTube videos...";
-
-  try {
-    await loadChannel();
-    await loadPage();
-  } catch (error) {
-    $("status").textContent =
-      "YouTube Error: " + error.message;
-  }
-}
-
-$("more").addEventListener("click", loadPage);
-
+async function start(){if(!YOUTUBE_API_KEY||YOUTUBE_API_KEY==="PASTE_YOUR_YOUTUBE_API_KEY_HERE"){$("status").textContent="Your website design is ready. Add a valid YouTube Data API v3 key to display live channel statistics and automatic video thumbnails.";return}
+ $("status").textContent="Loading official YouTube channel…";try{await loadChannel();await loadPage()}catch(e){$("status").textContent="Could not load YouTube content: "+e.message}}
+$("more").addEventListener("click",async()=>{ $("more").disabled=true;try{await loadPage()}catch(e){$("status").textContent=e.message}finally{$("more").disabled=false}});
 start();
 </script>
- 
-  <p style="font-size:13px;margin-top:18px;">
-    © 2026 Muhammad Haris Chishti. All Rights Reserved.
- </p>
- 
-</footer>
-</body>
-</html>
+</body></html>
