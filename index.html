@@ -25,6 +25,63 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
 .contact{background:linear-gradient(120deg,#04102a,#0b2d60)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:950px;margin:auto}.contact-card{padding:22px;border-block:2px solid var(--gold);background:#04132ddd;text-align:center}.contact-card h3{font:800 22px Georgia,serif;color:var(--gold2);margin:0 0 9px}.contact-card p{color:var(--muted);font-size:13px;line-height:1.8}footer{padding:22px 0;text-align:center;border-top:2px solid var(--gold);background:#020817;color:var(--muted);font-size:12px;line-height:1.9}footer strong{color:var(--gold2)}
 @media(max-width:900px){.hero-inner{grid-template-columns:.8fr 1.2fr;gap:20px}.hero-photo,.photo-placeholder{height:310px}.category-grid,.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){nav{padding:10px 0;align-items:flex-start;flex-direction:column}.navlinks{justify-content:flex-start;gap:12px;font-size:11px}.brand-mark{width:46px;height:46px;flex-basis:46px}.hero{padding:30px 0}.hero-inner{grid-template-columns:1fr}.hero-photo-wrap{max-width:230px;grid-row:1}.hero-photo,.photo-placeholder{height:230px;border-radius:50%}.hero-copy{grid-row:2}h1{font-size:39px}.roleline{font-size:14px}.about-inner{grid-template-columns:1fr;text-align:center}.about-photo,.about-placeholder{margin:auto}.category-grid,.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category{min-height:145px}.contact-grid{grid-template-columns:1fr}section{padding:38px 0}}
+/* SINGLE VIDEO POPUP PLAYER */
+.video-modal{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:rgba(0,0,0,.90);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.video-modal.active{display:flex}
+.video-modal-box{
+ width:min(900px,100%);
+ background:#06152e;
+ border:2px solid var(--gold);
+ border-radius:16px;
+ padding:14px;
+ box-shadow:0 15px 50px #000;
+ position:relative;
+}
+.video-modal-close{
+ position:absolute;
+ right:8px;
+ top:8px;
+ z-index:5;
+ width:40px;
+ height:40px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ background:#a90000;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
+}
+.video-modal-frame{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#000;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:35px;
+}
+.video-modal-frame iframe{
+ width:100%;
+ height:100%;
+ border:0;
+}
+.video-thumb{
+ cursor:pointer;
+ border:0;
+ padding:0;
+ width:100%;
+ background:transparent;
+ font:inherit;
+ color:inherit;
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Haris Chishti","url":"https://harischishti9247-eng.github.io/","jobTitle":["Naat Khuwan","Qawwal","Musician","Naat Composer"],"sameAs":["https://youtube.com/@mharischishti","https://open.spotify.com/artist/0mz1d4IbrAmoiGDpU04UM2","https://www.facebook.com/profile.php?id=100088107461253","https://www.instagram.com/harischishti9247/","https://soundcloud.com/muhammadharischishti","https://www.tiktok.com/@harischishti12"]}</script>
 </head>
