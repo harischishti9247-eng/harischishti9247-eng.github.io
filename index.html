@@ -124,18 +124,27 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
  </div>
 </div>
 <footer>© <span id="year"></span> <strong>Muhammad Haris Chishti</strong>. All Rights Reserved.<br>Designed with ♥ for Islamic Art & Music<br><span style="color:var(--gold2)">Peace · Love · Spirituality</span></footer>
+
 <script>
-const YOUTUBE_API_KEY="AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc",HANDLE="@mharischishti";
-\u003Cheader class=\"topbar\">\u003Cdiv class=\"wrap\">\u003Cnav aria-label=\"Main navigation\">
-let nextPageToken=null,uploadsPlaylistId=null;
+const YOUTUBE_API_KEY="AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc";
+const HANDLE="@mharischishti";
+
+let nextPageToken=null;
+let uploadsPlaylistId=null;
+
 const $=id=>document.getElementById(id);
 
 $("year").textContent=new Date().getFullYear();
+
 const formatNumber=v=>Number(v||0).toLocaleString();
 
 async function api(url){
- const r=await fetch(url),d=await r.json();
- if(!r.ok||d.error)throw new Error(d.error?.message||"YouTube API request failed.");
+ const r=await fetch(url);
+ const d=await r.json();
+
+ if(!r.ok||d.error){
+  throw new Error(d.error?.message||"YouTube API request failed.");
+ }
  return d;
 }
 
@@ -146,6 +155,7 @@ const player=$("videoPlayer");
 function openVideo(id){
  player.src="https://www.youtube-nocookie.com/embed/"
  +encodeURIComponent(id)+"?autoplay=1&rel=0";
+
  modal.classList.add("active");
  document.body.style.overflow="hidden";
 }
@@ -157,28 +167,47 @@ function closeVideo(){
 }
 
 $("closeVideo").addEventListener("click",closeVideo);
-modal.addEventListener("click",e=>{
+
+modal.addEventListener("click",function(e){
  if(e.target===modal)closeVideo();
 });
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&modal.classList.contains("active"))closeVideo();
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&modal.classList.contains("active")){
+  closeVideo();
+ }
 });
 
+// LOAD CHANNEL INFORMATION
 async function loadChannel(){
+
  const p=new URLSearchParams({
   part:"snippet,statistics,contentDetails",
-  forHandle:HANDLE,key:YOUTUBE_API_KEY
+  forHandle:HANDLE,
+  key:YOUTUBE_API_KEY
  });
- const d=await api("https://www.googleapis.com/youtube/v3/channels?"+p);
- if(!d.items?.length)throw new Error("Channel not found. Check handle and API key.");
 
- const c=d.items[0],s=c.snippet||{},st=c.statistics||{};
- const avatar=s.thumbnails?.high?.url||s.thumbnails?.default?.url;
+ const d=await api(
+  "https://www.googleapis.com/youtube/v3/channels?"+p
+ );
+
+ if(!d.items||!d.items.length){
+  throw new Error("Channel not found. Check handle and API key.");
+ }
+
+ const c=d.items[0];
+ const s=c.snippet||{};
+ const st=c.statistics||{};
+
+ const avatar=
+  s.thumbnails?.high?.url||
+  s.thumbnails?.default?.url;
 
  if(avatar){
   $("profile").src=avatar;
   $("profile").style.display="block";
   $("photoPlaceholder").style.display="none";
+
   $("aboutPhoto").src=avatar;
   $("aboutPhoto").style.display="block";
   $("aboutPhotoPlaceholder").style.display="none";
@@ -187,34 +216,60 @@ async function loadChannel(){
  $("subs").textContent=formatNumber(st.subscriberCount);
  $("views").textContent=formatNumber(st.viewCount);
  $("count").textContent=formatNumber(st.videoCount);
+
  $("stats").style.display="flex";
- uploadsPlaylistId=c.contentDetails?.relatedPlaylists?.uploads;
+
+ uploadsPlaylistId=
+  c.contentDetails?.relatedPlaylists?.uploads;
 }
 
+// VIDEO DURATION
 function seconds(d){
  const m=d.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
- return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):0;
+
+ return m
+  ?Number(m[1]||0)*3600+
+   Number(m[2]||0)*60+
+   Number(m[3]||0)
+  :0;
 }
 
+// LOAD PUBLIC VIDEOS
 async function loadPage(){
+
  if(!uploadsPlaylistId)return;
 
  const p=new URLSearchParams({
-  part:"snippet",maxResults:"50",
-  playlistId:uploadsPlaylistId,key:YOUTUBE_API_KEY
+  part:"snippet",
+  maxResults:"50",
+  playlistId:uploadsPlaylistId,
+  key:YOUTUBE_API_KEY
  });
- if(nextPageToken)p.set("pageToken",nextPageToken);
 
- const list=await api("https://www.googleapis.com/youtube/v3/playlistItems?"+p);
+ if(nextPageToken){
+  p.set("pageToken",nextPageToken);
+ }
+
+ const list=await api(
+  "https://www.googleapis.com/youtube/v3/playlistItems?"+p
+ );
+
  const ids=(list.items||[])
-  .map(x=>x.snippet?.resourceId?.videoId).filter(Boolean);
+  .map(x=>x.snippet?.resourceId?.videoId)
+  .filter(Boolean);
 
  if(ids.length){
+
   const q=new URLSearchParams({
    part:"contentDetails,snippet",
-   id:ids.join(","),key:YOUTUBE_API_KEY
+   id:ids.join(","),
+   key:YOUTUBE_API_KEY
   });
-  const data=await api("https://www.googleapis.com/youtube/v3/videos?"+q);
+
+  const data=await api(
+   "https://www.googleapis.com/youtube/v3/videos?"+q
+  );
+
   const info={};
 
   (data.items||[]).forEach(v=>{
@@ -225,10 +280,13 @@ async function loadPage(){
   });
 
   for(const item of list.items||[]){
+
    const id=item.snippet?.resourceId?.videoId;
    const meta=info[id];
 
-   if(!meta||meta.duration<=180||meta.live!=="none")continue;
+   if(!meta||meta.duration<=180||meta.live!=="none"){
+    continue;
+   }
 
    const card=document.createElement("article");
    card.className="video-card";
@@ -236,11 +294,15 @@ async function loadPage(){
    const a=document.createElement("button");
    a.type="button";
    a.className="video-thumb";
-   a.addEventListener("click",()=>openVideo(id));
+
+   a.addEventListener("click",function(){
+    openVideo(id);
+   });
 
    const img=document.createElement("img");
    img.loading="lazy";
-   img.src="https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg";
+   img.src="https://i.ytimg.com/vi/"
+    +encodeURIComponent(id)+"/hqdefault.jpg";
    img.alt=item.snippet.title||"Video thumbnail";
 
    const play=document.createElement("span");
@@ -254,35 +316,58 @@ async function loadPage(){
    title.textContent=item.snippet.title||"Untitled video";
 
    card.append(a,title);
+
    $("videoGrid").append(card);
   }
  }
 
  nextPageToken=list.nextPageToken||null;
- $("more").style.display=nextPageToken?"inline-flex":"none";
- $("status").textContent="Showing public videos longer than 3 minutes. Shorts and live streams are filtered out.";
+
+ $("more").style.display=
+  nextPageToken?"inline-flex":"none";
+
+ $("status").textContent=
+  "Showing public videos longer than 3 minutes. Shorts and live streams are filtered out.";
 }
 
+// START WEBSITE
 async function start(){
-if(!YOUTUBE_API_KEY.trim()||YOUTUBE_API_KEY==="PASTE_YOUR_YOUTUBE_API_KEY_HERE"){
-  $("status").textContent="Add a valid YouTube Data API v3 key to display videos.";
+
+ if(
+  !YOUTUBE_API_KEY.trim()||
+  YOUTUBE_API_KEY==="PASTE_REAL_YOUTUBE_API_KEY_HERE"
+ ){
+  $("status").textContent=
+   "Add a valid YouTube Data API v3 key to display videos.";
   return;
  }
 
  $("status").textContent="Loading official YouTube channel…";
+
  try{
   await loadChannel();
   await loadPage();
+
  }catch(e){
-  $("status").textContent="Could not load YouTube content: "+e.message;
+  $("status").textContent=
+   "Could not load YouTube content: "+e.message;
  }
 }
 
-$("more").addEventListener("click",async()=>{
+// LOAD MORE BUTTON
+$("more").addEventListener("click",async function(){
+
  $("more").disabled=true;
- try{await loadPage();}
- catch(e){$("status").textContent=e.message;}
- finally{$("more").disabled=false;}
+
+ try{
+  await loadPage();
+
+ }catch(e){
+  $("status").textContent=e.message;
+
+ }finally{
+  $("more").disabled=false;
+ }
 });
 
 start();
