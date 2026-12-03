@@ -108,10 +108,13 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
 <div class="social-list" style="margin-bottom:28px"><a href="https://youtube.com/@mharischishti" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=100088107461253" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/harischishti9247/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@harischishti12" target="_blank" rel="noopener">TikTok</a><a href="https://open.spotify.com/artist/0mz1d4IbrAmoiGDpU04UM2" target="_blank" rel="noopener">Spotify</a></div>
 <div class="contact-grid"><div class="contact-card"><h3>Contact Us</h3><p>Akbarpura, Nowshera<br>Khyber Pakhtunkhwa, Pakistan</p></div><div class="contact-card"><h3>Booking & Inquiries</h3><p>For Mehfil, Naat performance, show and booking enquiries, please contact through the official social media pages.</p><a class="btn primary" href="https://www.facebook.com/profile.php?id=100088107461253" target="_blank" rel="noopener">Contact Now →</a></div></div></div></section>
 </main>
- <!-- SINGLE VIDEO PLAYER POPUP -->
+
+<!-- VIDEO PLAYER WITH PLAYLIST -->
 <div class="video-modal" id="videoModal">
  <div class="video-modal-box">
+
   <button class="video-modal-close" id="closeVideo" aria-label="Close video">×</button>
+
   <div class="video-modal-frame">
    <iframe
     id="videoPlayer"
@@ -121,10 +124,16 @@ section{padding:48px 0}.section-head{text-align:center;margin-bottom:25px}.secti
     allowfullscreen>
    </iframe>
   </div>
+
+  <div class="playlist-area">
+   <h3>More Videos | Muhammad Haris Chishti</h3>
+   <div id="popupPlaylist" class="popup-playlist"></div>
+  </div>
+  
  </div>
 </div>
+ 
 <footer>© <span id="year"></span> <strong>Muhammad Haris Chishti</strong>. All Rights Reserved.<br>Designed with ♥ for Islamic Art & Music<br><span style="color:var(--gold2)">Peace · Love · Spirituality</span></footer>
-
 <script>
 const YOUTUBE_API_KEY="AIzaSyD8NH5kjbew-se91PKg6X3PlTQK95GtXkc";
 const HANDLE="@mharischishti";
