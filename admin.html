@@ -23,8 +23,17 @@
 <h2>Admin Login</h2>
 <div class="field"><label for="email">ای میل</label><input id="email" type="email" autocomplete="username" required></div>
 <div class="field"><label for="password">پاس ورڈ</label><input id="password" type="password" autocomplete="current-password" required></div>
-<button class="btn" id="loginBtn">Login</button>
+<button class="btn" id="loginBtn">Login</button> <button class="btn secondary" id="forgotBtn" type="button">پاس ورڈ بھول گئے؟</button>
 <div id="loginStatus" class="status" role="status">اپنے Supabase Admin اکاؤنٹ سے لاگ اِن کریں۔</div>
+</section>
+
+<section id="recoveryPanel" class="panel hidden">
+<h2>نیا پاس ورڈ بنائیں</h2>
+<p class="muted">اپنا نیا پاس ورڈ دو مرتبہ درج کریں۔</p>
+<div class="field"><label for="newPassword">نیا پاس ورڈ</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8"></div>
+<div class="field"><label for="confirmPassword">نیا پاس ورڈ دوبارہ لکھیں</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></div>
+<button class="btn" id="savePasswordBtn">نیا پاس ورڈ محفوظ کریں</button>
+<div id="recoveryStatus" class="status" role="status">نیا پاس ورڈ درج کریں۔</div>
 </section>
 
 <section id="dashboard" class="hidden">
@@ -115,6 +124,31 @@ async function logout(){
 }
 $("loginBtn").addEventListener("click",login);
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+$("forgotBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
+  if(!email){say("loginStatus","پہلے اپنی Admin ای میل درج کریں۔");return;}
+  say("loginStatus","پاس ورڈ ری سیٹ ای میل بھیجی جا رہی ہے…");
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+    if(error) throw error;
+    say("loginStatus","ری سیٹ لنک ای میل کر دیا گیا ہے۔ نئی ای میل کھولیں؛ لنک Admin Panel پر واپس آئے گا۔");
+  }catch(e){say("loginStatus","ری سیٹ ای میل نہیں بھیجی گئی: "+safeError(e));}
+});
+$("savePasswordBtn").addEventListener("click",async()=>{
+  const a=$("newPassword").value,b=$("confirmPassword").value;
+  if(a.length<8){say("recoveryStatus","پاس ورڈ کم از کم 8 حروف کا رکھیں۔");return;}
+  if(a!==b){say("recoveryStatus","دونوں پاس ورڈ ایک جیسے نہیں ہیں۔");return;}
+  $("savePasswordBtn").disabled=true;
+  try{
+    const {data,error}=await db.auth.updateUser({password:a});
+    if(error) throw error;
+    say("recoveryStatus","پاس ورڈ تبدیل ہوگیا۔ اب Login کریں۔");
+    $("newPassword").value="";$("confirmPassword").value="";
+    await db.auth.signOut();
+    $("recoveryPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");
+  }catch(e){say("recoveryStatus","پاس ورڈ تبدیل نہیں ہوا: "+safeError(e));}
+  finally{$("savePasswordBtn").disabled=false;}
+});
 $("logoutBtn").addEventListener("click",logout);
 $("cancelEditBtn").addEventListener("click",resetPostForm);
 
@@ -231,8 +265,14 @@ $("uploadPhotoBtn").addEventListener("click",async()=>{
     try{await showDashboard(session.user);}
     catch(e){await db.auth.signOut();say("loginStatus",safeError(e));}
   }
-  db.auth.onAuthStateChange((_event,session)=>{
-    if(!session){currentUser=null;$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");}
+  db.auth.onAuthStateChange(async(event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      $("loginPanel").classList.add("hidden");$("dashboard").classList.add("hidden");
+      $("recoveryPanel").classList.remove("hidden");
+    }else if(!session){
+      currentUser=null;$("dashboard").classList.add("hidden");
+      if($("recoveryPanel").classList.contains("hidden")) $("loginPanel").classList.remove("hidden");
+    }
   });
 })();
 </script>
