@@ -1,280 +1,1019 @@
+
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06132f">
 <title>Admin Panel | Muhammad Haris Chishti</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#030b20;--blue:#0756a7;--gold:#f2c65e;--gold2:#ffe7a1;--white:#fffaf0;--muted:#d2dced;--line:rgba(255,215,120,.4)}
-*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,sans-serif;line-height:1.7}.wrap{width:min(920px,94%);margin:auto}.top{padding:24px 0;background:linear-gradient(120deg,#04102b,#0754a4,#03102b);border-bottom:2px solid var(--gold)}h1,h2,h3{color:var(--gold2)}h1{font:700 30px Georgia,serif;margin:0}.urdu{font-family:"Noto Nastaliq Urdu",serif}.sub{color:var(--muted);font-size:13px}.panel{background:linear-gradient(145deg,#0a2a56,#041027);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}.panel h2{margin-top:0;font-size:22px}.field{margin:12px 0}label{display:block;color:var(--gold2);margin-bottom:5px;font-size:14px}input,textarea,select{width:100%;padding:12px;border:1px solid #55749b;border-radius:8px;background:#f8fbff;color:#111;font:16px Arial}textarea{min-height:150px;resize:vertical}.btn{border:0;border-radius:24px;padding:11px 20px;margin:5px 3px;background:linear-gradient(120deg,#ffe79d,#dfa92f);color:#111d35;font-weight:bold;cursor:pointer}.btn.secondary{background:#123d70;color:white;border:1px solid var(--gold)}.btn.danger{background:#8e2020;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.status{padding:10px;border-radius:8px;background:#071b39;color:var(--muted);white-space:pre-wrap}.hidden{display:none!important}.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#06152e}.item h3{margin:0 0 6px}.item p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.thumb{width:100%;max-width:220px;max-height:160px;object-fit:cover;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.muted{color:var(--muted);font-size:12px}a{color:var(--gold2)}@media(max-width:600px){.panel{padding:14px}h1{font-size:25px}}
+:root{
+  --navy:#030b20;
+  --blue:#0756a7;
+  --gold:#f2c65e;
+  --gold2:#ffe7a1;
+  --white:#fffaf0;
+  --muted:#d2dced;
+  --line:rgba(255,215,120,.4)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--navy);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.7
+}
+.wrap{width:min(920px,94%);margin:auto}
+.top{
+  padding:24px 0;
+  background:linear-gradient(120deg,#04102b,#0754a4,#03102b);
+  border-bottom:2px solid var(--gold)
+}
+h1,h2,h3{color:var(--gold2)}
+h1{font:700 30px Georgia,serif;margin:0}
+.sub{color:var(--muted);font-size:13px}
+.panel{
+  background:linear-gradient(145deg,#0a2a56,#041027);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin:20px 0
+}
+.panel h2{margin-top:0;font-size:22px}
+.field{margin:12px 0}
+label{
+  display:block;
+  color:var(--gold2);
+  margin-bottom:5px;
+  font-size:14px
+}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #55749b;
+  border-radius:8px;
+  background:#f8fbff;
+  color:#111;
+  font:16px Arial
+}
+textarea{min-height:150px;resize:vertical}
+.btn{
+  border:0;
+  border-radius:24px;
+  padding:11px 20px;
+  margin:5px 3px;
+  background:linear-gradient(120deg,#ffe79d,#dfa92f);
+  color:#111d35;
+  font-weight:bold;
+  cursor:pointer
+}
+.btn.secondary{
+  background:#123d70;
+  color:white;
+  border:1px solid var(--gold)
+}
+.btn.danger{background:#8e2020;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{
+  padding:10px;
+  border-radius:8px;
+  background:#071b39;
+  color:var(--muted);
+  white-space:pre-wrap
+}
+.hidden{display:none!important}
+.item{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  margin:10px 0;
+  background:#06152e
+}
+.item h3{margin:0 0 6px}
+.item p{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:var(--muted)
+}
+.thumb{
+  width:100%;
+  max-width:220px;
+  max-height:160px;
+  object-fit:cover;
+  border-radius:8px
+}
+.row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center
+}
+.muted{color:var(--muted);font-size:12px}
+a{color:var(--gold2)}
+@media(max-width:600px){
+  .panel{padding:14px}
+  h1{font-size:25px}
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap">
-<h1>MHC Production — Admin Panel</h1>
-<div class="urdu" style="color:#fff;font-size:19px">ویب سائٹ انتظامیہ</div>
-<p class="sub">صرف مجاز ایڈمن اکاؤنٹ کے لیے</p>
-</div></header>
+
+<header class="top">
+  <div class="wrap">
+    <h1>MHC Production — Admin Panel</h1>
+    <p class="sub">Website Administration | Authorized Admin Access Only</p>
+  </div>
+</header>
+
 <main class="wrap">
+
 <section id="loginPanel" class="panel">
-<h2>Admin Login</h2>
-<div class="field"><label for="email">ای میل</label><input id="email" type="email" autocomplete="username" required></div>
-<div class="field"><label for="password">پاس ورڈ</label><input id="password" type="password" autocomplete="current-password" required></div>
-<button class="btn" id="loginBtn">Login</button> <button class="btn secondary" id="forgotBtn" type="button">پاس ورڈ بھول گئے؟</button>
-<div id="loginStatus" class="status" role="status">اپنے Supabase Admin اکاؤنٹ سے لاگ اِن کریں۔</div>
+  <h2>Admin Login</h2>
+
+  <div class="field">
+    <label for="email">Email Address</label>
+    <input id="email" type="email" autocomplete="username" required placeholder="Enter your email">
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+  </div>
+
+  <button class="btn" id="loginBtn">Login</button>
+  <button class="btn secondary" id="forgotBtn" type="button">Forgot Password?</button>
+
+  <div id="loginStatus" class="status" role="status">
+    Login using your authorized Supabase Admin account.
+  </div>
 </section>
+
 
 <section id="recoveryPanel" class="panel hidden">
-<h2>نیا پاس ورڈ بنائیں</h2>
-<p class="muted">اپنا نیا پاس ورڈ دو مرتبہ درج کریں۔</p>
-<div class="field"><label for="newPassword">نیا پاس ورڈ</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8"></div>
-<div class="field"><label for="confirmPassword">نیا پاس ورڈ دوبارہ لکھیں</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></div>
-<button class="btn" id="savePasswordBtn">نیا پاس ورڈ محفوظ کریں</button>
-<div id="recoveryStatus" class="status" role="status">نیا پاس ورڈ درج کریں۔</div>
+  <h2>Create a New Password</h2>
+
+  <p class="muted">Enter your new password twice.</p>
+
+  <div class="field">
+    <label for="newPassword">New Password</label>
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter new password">
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword">Confirm New Password</label>
+    <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password">
+  </div>
+
+  <button class="btn" id="savePasswordBtn">Save New Password</button>
+
+  <div id="recoveryStatus" class="status" role="status">
+    Please enter your new password.
+  </div>
 </section>
+
 
 <section id="dashboard" class="hidden">
-<div class="panel">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">Dashboard</h2><button class="btn secondary" id="logoutBtn">Logout</button></div>
-<p id="adminWelcome" class="muted"></p>
-<div id="mainStatus" class="status">آپ لاگ اِن ہیں۔</div>
-</div>
 
-<section class="panel">
-<h2>نئی بلاگ پوسٹ / پوسٹ ایڈٹ کریں</h2>
-<input type="hidden" id="postId">
-<div class="field"><label for="postTitle">عنوان</label><input id="postTitle" maxlength="180" placeholder="Blog title"></div>
-<div class="field"><label for="postCategory">کیٹیگری</label><input id="postCategory" maxlength="80" placeholder="Naat, News, Updates..."></div>
-<div class="field"><label for="postContent">مکمل تحریر</label><textarea id="postContent" placeholder="اپنی مکمل تحریر یہاں لکھیں"></textarea></div>
-<div class="field"><label for="coverImage">Cover Image URL (اختیاری)</label><input id="coverImage" type="url" placeholder="https://..."></div>
-<div class="field"><label><input id="postPublished" type="checkbox" checked style="width:auto"> فوراً ویب سائٹ پر شائع کریں</label></div>
-<button class="btn" id="savePostBtn">پوسٹ محفوظ کریں</button><button class="btn secondary" id="cancelEditBtn" type="button">نئی پوسٹ</button>
-<h3>موجودہ بلاگ پوسٹس</h3><div id="postsList"></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Dashboard</h2>
+      <button class="btn secondary" id="logoutBtn">Logout</button>
+    </div>
+
+    <p id="adminWelcome" class="muted"></p>
+
+    <div id="mainStatus" class="status">
+      You are logged in.
+    </div>
+  </div>
+
+
+  <!-- BLOG MANAGEMENT -->
+
+  <section class="panel">
+
+    <h2>Create / Edit Blog Post</h2>
+
+    <input type="hidden" id="postId">
+
+    <div class="field">
+      <label for="postTitle">Post Title</label>
+      <input id="postTitle" maxlength="180" placeholder="Enter blog title">
+    </div>
+
+    <div class="field">
+      <label for="postCategory">Category</label>
+      <input id="postCategory" maxlength="80" placeholder="Naat, News, Updates...">
+    </div>
+
+    <div class="field">
+      <label for="postContent">Full Content</label>
+      <textarea id="postContent" placeholder="Write your complete blog post here..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="coverImage">Cover Image URL (Optional)</label>
+      <input id="coverImage" type="url" placeholder="https://...">
+    </div>
+
+    <div class="field">
+      <label>
+        <input id="postPublished" type="checkbox" checked style="width:auto">
+        Publish immediately on website
+      </label>
+    </div>
+
+    <button class="btn" id="savePostBtn">Save Post</button>
+    <button class="btn secondary" id="cancelEditBtn" type="button">New Post</button>
+
+    <h3>Existing Blog Posts</h3>
+    <div id="postsList"></div>
+
+  </section>
+
+
+  <!-- GALLERY MANAGEMENT -->
+
+  <section class="panel">
+
+    <h2>Upload Gallery Photo</h2>
+
+    <div class="field">
+      <label for="photoTitle">Photo Title</label>
+      <input id="photoTitle" maxlength="180" placeholder="Enter photo title">
+    </div>
+
+    <div class="field">
+      <label for="photoDescription">Description (Optional)</label>
+      <textarea id="photoDescription" style="min-height:80px" placeholder="Write a photo description..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="photoFile">Select Photo from Your Device</label>
+      <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+    </div>
+
+    <div class="field">
+      <label>
+        <input id="photoPublished" type="checkbox" checked style="width:auto">
+        Show on Website
+      </label>
+    </div>
+
+    <button class="btn" id="uploadPhotoBtn">Upload Photo</button>
+
+    <h3>Gallery Photos</h3>
+    <div id="galleryList"></div>
+
+  </section>
+
 </section>
 
-<section class="panel">
-<h2>فوٹو گیلری میں تصویر اپلوڈ کریں</h2>
-<div class="field"><label for="photoTitle">تصویر کا عنوان</label><input id="photoTitle" maxlength="180" placeholder="Photo title"></div>
-<div class="field"><label for="photoDescription">تفصیل (اختیاری)</label><textarea id="photoDescription" style="min-height:80px"></textarea></div>
-<div class="field"><label for="photoFile">موبائل سے تصویر منتخب کریں</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
-<div class="field"><label><input id="photoPublished" type="checkbox" checked style="width:auto"> ویب سائٹ پر دکھائیں</label></div>
-<button class="btn" id="uploadPhotoBtn">تصویر اپلوڈ کریں</button>
-<h3>گیلری کی تصاویر</h3><div id="galleryList"></div>
-</section>
-</section>
-<p class="muted" style="text-align:center;padding:12px"> <a href="./">اصل ویب سائٹ پر واپس جائیں</a></p>
+<p class="muted" style="text-align:center;padding:12px">
+  <a href="./">Back to Official Website</a>
+</p>
+
 </main>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-/* Public anon/publishable key is intended for browser use. Database and Storage RLS must protect writes. */
+
+/* Supabase Configuration */
+
 const SUPABASE_URL = "https://ffpxgfnzewpkgsndyole.supabase.co";
+
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmcHhnZm56ZXdwa2dzbmR5b2xlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTUyOTUsImV4cCI6MjExMzQ3MTI5NX0.SfUibP0yOJyvANPcj1VLtm4PO73ug7jTEktqbE0YRSI";
+
 const ADMIN_UID = "7c08d082-1a14-4670-bfd5-0621af250994";
+
 const BUCKET = "website-media";
+
 const { createClient } = supabase;
+
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const $ = id => document.getElementById(id);
+
 let currentUser = null;
 
-function say(id, message){ $(id).textContent = message; }
+
+/* General Helpers */
+
+function say(id, message){
+  $(id).textContent = message;
+}
+
 function slugify(value){
   return value.toLowerCase().trim().normalize("NFKD")
-    .replace(/[^\w\s-]/g,"").replace(/\s+/g,"-").replace(/-+/g,"-")
+    .replace(/[^\w\s-]/g,"")
+    .replace(/\s+/g,"-")
+    .replace(/-+/g,"-")
     .slice(0,100) || "post";
 }
-function safeError(error){ return error?.message || String(error || "Unknown error"); }
+
+function safeError(error){
+  return error?.message || String(error || "Unknown error");
+}
+
 function make(tag, cls, text){
-  const el=document.createElement(tag); if(cls) el.className=cls;
-  if(text !== undefined) el.textContent=text; return el;
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(text !== undefined) el.textContent = text;
+  return el;
 }
+
+
+/* Reset Blog Form */
+
 function resetPostForm(){
-  $("postId").value=""; $("postTitle").value=""; $("postCategory").value="";
-  $("postContent").value=""; $("coverImage").value=""; $("postPublished").checked=true;
-  $("savePostBtn").textContent="پوسٹ محفوظ کریں";
+
+  $("postId").value="";
+  $("postTitle").value="";
+  $("postCategory").value="";
+  $("postContent").value="";
+  $("coverImage").value="";
+  $("postPublished").checked=true;
+
+  $("savePostBtn").textContent="Save Post";
 }
+
+
+/* Admin Authorization */
+
 function ensureAdmin(user){
-  if(!user || user.id !== ADMIN_UID) throw new Error("یہ اکاؤنٹ Admin کے طور پر مجاز نہیں ہے۔ درست Admin ای میل سے لاگ اِن کریں۔");
+
+  if(!user || user.id !== ADMIN_UID){
+
+    throw new Error(
+      "This account is not authorized as an Admin. Please login with the correct Admin account."
+    );
+
+  }
+
 }
+
+
+/* Dashboard */
+
 async function showDashboard(user){
-  ensureAdmin(user); currentUser=user;
-  $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden");
-  say("adminWelcome","لاگ اِن: "+(user.email || "Admin"));
-  await Promise.all([loadPosts(),loadGallery()]);
+
+  ensureAdmin(user);
+
+  currentUser=user;
+
+  $("loginPanel").classList.add("hidden");
+
+  $("recoveryPanel").classList.add("hidden");
+
+  $("dashboard").classList.remove("hidden");
+
+  say("adminWelcome","Logged in as: "+(user.email || "Admin"));
+
+  await Promise.all([
+    loadPosts(),
+    loadGallery()
+  ]);
+
 }
+
+
+/* Login */
+
 async function login(){
-  say("loginStatus","لاگ اِن ہو رہا ہے…"); $("loginBtn").disabled=true;
+
+  say("loginStatus","Logging in...");
+
+  $("loginBtn").disabled=true;
+
   try{
-    const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+
+    const {data,error}=await db.auth.signInWithPassword({
+
+      email:$("email").value.trim(),
+
+      password:$("password").value
+
+    });
+
     if(error) throw error;
+
     ensureAdmin(data.user);
+
     await showDashboard(data.user);
+
   }catch(e){
+
     await db.auth.signOut();
-    say("loginStatus","لاگ اِن نہیں ہو سکا: "+safeError(e));
-  }finally{$("loginBtn").disabled=false;}
+
+    say("loginStatus","Login failed: "+safeError(e));
+
+  }finally{
+
+    $("loginBtn").disabled=false;
+
+  }
+
 }
+
+
+/* Logout */
+
 async function logout(){
-  await db.auth.signOut(); currentUser=null;
-  $("dashboard").classList.add("hidden"); $("loginPanel").classList.remove("hidden");
-  $("password").value=""; say("loginStatus","آپ لاگ آؤٹ ہو چکے ہیں۔");
+
+  await db.auth.signOut();
+
+  currentUser=null;
+
+  $("dashboard").classList.add("hidden");
+
+  $("loginPanel").classList.remove("hidden");
+
+  $("password").value="";
+
+  say("loginStatus","You have been logged out.");
+
 }
+
+
 $("loginBtn").addEventListener("click",login);
-$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+
+$("password").addEventListener("keydown",e=>{
+
+  if(e.key==="Enter") login();
+
+});
+
+
+/* Forgot Password */
+
 $("forgotBtn").addEventListener("click",async()=>{
+
   const email=$("email").value.trim();
-  if(!email){say("loginStatus","پہلے اپنی Admin ای میل درج کریں۔");return;}
-  say("loginStatus","پاس ورڈ ری سیٹ ای میل بھیجی جا رہی ہے…");
+
+  if(!email){
+
+    say("loginStatus","Please enter your Admin email address first.");
+
+    return;
+
+  }
+
+  say("loginStatus","Sending password reset email...");
+
   try{
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+
+    const {error}=await db.auth.resetPasswordForEmail(email,{
+
+      redirectTo:window.location.origin+window.location.pathname
+
+    });
+
     if(error) throw error;
-    say("loginStatus","ری سیٹ لنک ای میل کر دیا گیا ہے۔ نئی ای میل کھولیں؛ لنک Admin Panel پر واپس آئے گا۔");
-  }catch(e){say("loginStatus","ری سیٹ ای میل نہیں بھیجی گئی: "+safeError(e));}
+
+    say("loginStatus","Password reset link has been sent. Open your email and follow the link to return to the Admin Panel.");
+
+  }catch(e){
+
+    say("loginStatus","Password reset email failed: "+safeError(e));
+
+  }
+
 });
+
+
+/* Password Recovery */
+
 $("savePasswordBtn").addEventListener("click",async()=>{
-  const a=$("newPassword").value,b=$("confirmPassword").value;
-  if(a.length<8){say("recoveryStatus","پاس ورڈ کم از کم 8 حروف کا رکھیں۔");return;}
-  if(a!==b){say("recoveryStatus","دونوں پاس ورڈ ایک جیسے نہیں ہیں۔");return;}
+
+  const a=$("newPassword").value;
+
+  const b=$("confirmPassword").value;
+
+  if(a.length<8){
+
+    say("recoveryStatus","Password must contain at least 8 characters.");
+
+    return;
+
+  }
+
+  if(a!==b){
+
+    say("recoveryStatus","The passwords do not match.");
+
+    return;
+
+  }
+
   $("savePasswordBtn").disabled=true;
+
   try{
-    const {data,error}=await db.auth.updateUser({password:a});
+
+    const {data,error}=await db.auth.updateUser({
+
+      password:a
+
+    });
+
     if(error) throw error;
-    say("recoveryStatus","پاس ورڈ تبدیل ہوگیا۔ اب Login کریں۔");
-    $("newPassword").value="";$("confirmPassword").value="";
+
+    say("recoveryStatus","Password successfully changed. You can now login.");
+
+    $("newPassword").value="";
+
+    $("confirmPassword").value="";
+
     await db.auth.signOut();
-    $("recoveryPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");
-  }catch(e){say("recoveryStatus","پاس ورڈ تبدیل نہیں ہوا: "+safeError(e));}
-  finally{$("savePasswordBtn").disabled=false;}
+
+    $("recoveryPanel").classList.add("hidden");
+
+    $("loginPanel").classList.remove("hidden");
+
+  }catch(e){
+
+    say("recoveryStatus","Password update failed: "+safeError(e));
+
+  }finally{
+
+    $("savePasswordBtn").disabled=false;
+
+  }
+
 });
+
+
 $("logoutBtn").addEventListener("click",logout);
+
 $("cancelEditBtn").addEventListener("click",resetPostForm);
 
+
+/* Load Blog Posts */
+
 async function loadPosts(){
-  say("mainStatus","بلاگ پوسٹس لوڈ ہو رہی ہیں…");
-  const {data,error}=await db.from("blog_posts").select("*").order("created_at",{ascending:false});
+
+  say("mainStatus","Loading blog posts...");
+
+  const {data,error}=await db
+    .from("blog_posts")
+    .select("*")
+    .order("created_at",{ascending:false});
+
   if(error) throw error;
-  const list=$("postsList"); list.replaceChildren();
-  if(!data.length) list.append(make("p","muted","ابھی کوئی پوسٹ موجود نہیں۔"));
+
+  const list=$("postsList");
+
+  list.replaceChildren();
+
+  if(!data.length){
+
+    list.append(make("p","muted","No blog posts available yet."));
+
+  }
+
   data.forEach(post=>{
+
     const card=make("article","item");
-    card.append(make("h3","",post.title||"بلا عنوان"));
-    card.append(make("div","muted",(post.published?"شائع شدہ":"ڈرافٹ")+" · "+(post.category||"بغیر کیٹیگری")));
-    const body=make("p","",post.content||""); card.append(body);
+
+    card.append(make("h3","",post.title||"Untitled"));
+
+    card.append(make(
+      "div",
+      "muted",
+      (post.published?"Published":"Draft")+" · "+(post.category||"Uncategorized")
+    ));
+
+    const body=make("p","",post.content||"");
+
+    card.append(body);
+
     const actions=make("div","row");
-    const edit=make("button","btn secondary","Edit"); edit.type="button";
+
+
+    /* Edit Button */
+
+    const edit=make("button","btn secondary","Edit");
+
+    edit.type="button";
+
     edit.addEventListener("click",()=>{
-      $("postId").value=post.id; $("postTitle").value=post.title||"";
-      $("postCategory").value=post.category||""; $("postContent").value=post.content||"";
-      $("coverImage").value=post.cover_image||""; $("postPublished").checked=!!post.published;
-      $("savePostBtn").textContent="تبدیلیاں محفوظ کریں";
-      window.scrollTo({top:$("postTitle").getBoundingClientRect().top+window.scrollY-90,behavior:"smooth"});
+
+      $("postId").value=post.id;
+
+      $("postTitle").value=post.title||"";
+
+      $("postCategory").value=post.category||"";
+
+      $("postContent").value=post.content||"";
+
+      $("coverImage").value=post.cover_image||"";
+
+      $("postPublished").checked=!!post.published;
+
+      $("savePostBtn").textContent="Save Changes";
+
+      window.scrollTo({
+
+        top:$("postTitle").getBoundingClientRect().top+window.scrollY-90,
+
+        behavior:"smooth"
+
+      });
+
     });
-    const del=make("button","btn danger","Delete"); del.type="button";
+
+
+    /* Delete Button */
+
+    const del=make("button","btn danger","Delete");
+
+    del.type="button";
+
     del.addEventListener("click",async()=>{
-      if(!confirm("کیا آپ یہ بلاگ پوسٹ حذف کرنا چاہتے ہیں؟"))return;
-      const {error}=await db.from("blog_posts").delete().eq("id",post.id);
-      if(error){say("mainStatus","حذف نہیں ہو سکا: "+safeError(error));return;}
-      await loadPosts(); say("mainStatus","پوسٹ حذف ہوگئی۔");
+
+      if(!confirm("Are you sure you want to delete this blog post?")) return;
+
+      const {error}=await db
+        .from("blog_posts")
+        .delete()
+        .eq("id",post.id);
+
+      if(error){
+
+        say("mainStatus","Delete failed: "+safeError(error));
+
+        return;
+
+      }
+
+      await loadPosts();
+
+      say("mainStatus","Blog post successfully deleted.");
+
     });
-    actions.append(edit,del); card.append(actions); list.append(card);
+
+    actions.append(edit,del);
+
+    card.append(actions);
+
+    list.append(card);
+
   });
-  say("mainStatus","بلاگ پوسٹس تازہ ہوگئیں۔");
+
+  say("mainStatus","Blog posts successfully refreshed.");
+
 }
+
+
+/* Save Blog Post */
+
 $("savePostBtn").addEventListener("click",async()=>{
+
   try{
+
     ensureAdmin(currentUser);
-    const title=$("postTitle").value.trim(), content=$("postContent").value.trim();
-    if(!title||!content){say("mainStatus","عنوان اور مکمل تحریر دونوں درج کریں۔");return;}
-    $("savePostBtn").disabled=true; say("mainStatus","پوسٹ محفوظ ہو رہی ہے…");
-    const payload={title,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,
-      cover_image:$("coverImage").value.trim()||null,category:$("postCategory").value.trim()||null,
-      published:$("postPublished").checked};
+
+    const title=$("postTitle").value.trim();
+
+    const content=$("postContent").value.trim();
+
+    if(!title||!content){
+
+      say("mainStatus","Please enter both the title and full content.");
+
+      return;
+
+    }
+
+    $("savePostBtn").disabled=true;
+
+    say("mainStatus","Saving blog post...");
+
+    const payload={
+
+      title,
+
+      slug:slugify(title)+"-"+Date.now().toString().slice(-6),
+
+      content,
+
+      cover_image:$("coverImage").value.trim()||null,
+
+      category:$("postCategory").value.trim()||null,
+
+      published:$("postPublished").checked
+
+    };
+
     const id=$("postId").value;
+
     let result;
+
     if(id){
+
       delete payload.slug;
-      result=await db.from("blog_posts").update(payload).eq("id",id);
-    }else result=await db.from("blog_posts").insert(payload);
+
+      result=await db
+        .from("blog_posts")
+        .update(payload)
+        .eq("id",id);
+
+    }else{
+
+      result=await db
+        .from("blog_posts")
+        .insert(payload);
+
+    }
+
     if(result.error) throw result.error;
-    resetPostForm(); await loadPosts(); say("mainStatus","پوسٹ کامیابی سے محفوظ ہوگئی۔");
-  }catch(e){say("mainStatus","پوسٹ محفوظ نہیں ہوئی: "+safeError(e));}
-  finally{$("savePostBtn").disabled=false;}
+
+    resetPostForm();
+
+    await loadPosts();
+
+    say("mainStatus","Blog post successfully saved.");
+
+  }catch(e){
+
+    say("mainStatus","Failed to save blog post: "+safeError(e));
+
+  }finally{
+
+    $("savePostBtn").disabled=false;
+
+  }
+
 });
+
+
+/* Load Gallery */
 
 async function loadGallery(){
-  const {data,error}=await db.from("gallery_photos").select("*").order("created_at",{ascending:false});
+
+  const {data,error}=await db
+    .from("gallery_photos")
+    .select("*")
+    .order("created_at",{ascending:false});
+
   if(error) throw error;
-  const list=$("galleryList"); list.replaceChildren();
-  if(!data.length) list.append(make("p","muted","گیلری میں ابھی کوئی تصویر نہیں۔"));
+
+  const list=$("galleryList");
+
+  list.replaceChildren();
+
+  if(!data.length){
+
+    list.append(make("p","muted","No gallery photos available yet."));
+
+  }
+
   data.forEach(photo=>{
+
     const card=make("article","item");
-    if(photo.image_url){const img=make("img","thumb");img.src=photo.image_url;img.alt=photo.title||"Gallery photo";img.loading="lazy";card.append(img);}
-    card.append(make("h3","",photo.title||"بلا عنوان"));
-    card.append(make("p","",photo.description||""));
-    card.append(make("div","muted",photo.published?"شائع شدہ":"چھپی ہوئی"));
-    const del=make("button","btn danger","Delete"); del.type="button";
-    del.addEventListener("click",async()=>{
-      if(!confirm("کیا آپ یہ تصویر گیلری سے حذف کرنا چاہتے ہیں؟"))return;
-      try{
-        const path=photo.storage_path;
-        if(path){
-          const {error:storageError}=await db.storage.from(BUCKET).remove([path]);
-          if(storageError) throw storageError;
-        }
-        const {error:dbError}=await db.from("gallery_photos").delete().eq("id",photo.id);
-        if(dbError) throw dbError;
-        await loadGallery(); say("mainStatus","تصویر حذف ہوگئی۔");
-      }catch(e){say("mainStatus","تصویر حذف نہیں ہوئی: "+safeError(e));}
-    });
-    card.append(del); list.append(card);
-  });
-}
-$("uploadPhotoBtn").addEventListener("click",async()=>{
-  try{
-    ensureAdmin(currentUser);
-    const file=$("photoFile").files[0], title=$("photoTitle").value.trim();
-    if(!file||!title){say("mainStatus","تصویر منتخب کریں اور عنوان لکھیں۔");return;}
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("صرف JPG، PNG یا WebP تصویر اپلوڈ کریں۔");
-    if(file.size>8*1024*1024) throw new Error("تصویر 8 MB سے کم ہونی چاہیے۔");
-    $("uploadPhotoBtn").disabled=true; say("mainStatus","تصویر اپلوڈ ہو رہی ہے…");
-    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-    const path="gallery/"+crypto.randomUUID()+"."+ext;
-    const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-    if(uploadError) throw uploadError;
-    const {data:publicData}=db.storage.from(BUCKET).getPublicUrl(path);
-    const {error:insertError}=await db.from("gallery_photos").insert({
-      title,image_url:publicData.publicUrl,storage_path:path,
-      description:$("photoDescription").value.trim()||null,published:$("photoPublished").checked
-    });
-    if(insertError){
-      await db.storage.from(BUCKET).remove([path]);
-      throw insertError;
+
+    if(photo.image_url){
+
+      const img=make("img","thumb");
+
+      img.src=photo.image_url;
+
+      img.alt=photo.title||"Gallery photo";
+
+      img.loading="lazy";
+
+      card.append(img);
+
     }
-    $("photoTitle").value=""; $("photoDescription").value=""; $("photoFile").value="";
-    await loadGallery(); say("mainStatus","تصویر کامیابی سے اپلوڈ ہوگئی۔");
-  }catch(e){say("mainStatus","تصویر اپلوڈ نہیں ہوئی: "+safeError(e));}
-  finally{$("uploadPhotoBtn").disabled=false;}
+
+    card.append(make("h3","",photo.title||"Untitled"));
+
+    card.append(make("p","",photo.description||""));
+
+    card.append(make(
+      "div",
+      "muted",
+      photo.published?"Published":"Hidden"
+    ));
+
+
+    /* Delete Gallery Photo */
+
+    const del=make("button","btn danger","Delete");
+
+    del.type="button";
+
+    del.addEventListener("click",async()=>{
+
+      if(!confirm("Are you sure you want to delete this gallery photo?")) return;
+
+      try{
+
+        const path=photo.storage_path;
+
+        if(path){
+
+          const {error:storageError}=await db
+            .storage
+            .from(BUCKET)
+            .remove([path]);
+
+          if(storageError) throw storageError;
+
+        }
+
+        const {error:dbError}=await db
+          .from("gallery_photos")
+          .delete()
+          .eq("id",photo.id);
+
+        if(dbError) throw dbError;
+
+        await loadGallery();
+
+        say("mainStatus","Gallery photo successfully deleted.");
+
+      }catch(e){
+
+        say("mainStatus","Failed to delete photo: "+safeError(e));
+
+      }
+
+    });
+
+    card.append(del);
+
+    list.append(card);
+
+  });
+
+}
+
+
+/* Upload Gallery Photo */
+
+$("uploadPhotoBtn").addEventListener("click",async()=>{
+
+  try{
+
+    ensureAdmin(currentUser);
+
+    const file=$("photoFile").files[0];
+
+    const title=$("photoTitle").value.trim();
+
+    if(!file||!title){
+
+      say("mainStatus","Please select a photo and enter its title.");
+
+      return;
+
+    }
+
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+
+      throw new Error("Only JPG, PNG or WebP images are allowed.");
+
+    }
+
+    if(file.size>8*1024*1024){
+
+      throw new Error("Image size must be less than 8 MB.");
+
+    }
+
+    $("uploadPhotoBtn").disabled=true;
+
+    say("mainStatus","Uploading photo...");
+
+    const ext=file.type==="image/png"
+      ?"png"
+      :file.type==="image/webp"
+      ?"webp"
+      :"jpg";
+
+    const path="gallery/"+crypto.randomUUID()+"."+ext;
+
+    const {error:uploadError}=await db
+      .storage
+      .from(BUCKET)
+      .upload(path,file,{
+
+        contentType:file.type,
+
+        upsert:false
+
+      });
+
+    if(uploadError) throw uploadError;
+
+    const {data:publicData}=db
+      .storage
+      .from(BUCKET)
+      .getPublicUrl(path);
+
+    const {error:insertError}=await db
+      .from("gallery_photos")
+      .insert({
+
+        title,
+
+        image_url:publicData.publicUrl,
+
+        storage_path:path,
+
+        description:$("photoDescription").value.trim()||null,
+
+        published:$("photoPublished").checked
+
+      });
+
+    if(insertError){
+
+      await db.storage.from(BUCKET).remove([path]);
+
+      throw insertError;
+
+    }
+
+    $("photoTitle").value="";
+
+    $("photoDescription").value="";
+
+    $("photoFile").value="";
+
+    await loadGallery();
+
+    say("mainStatus","Photo successfully uploaded.");
+
+  }catch(e){
+
+    say("mainStatus","Photo upload failed: "+safeError(e));
+
+  }finally{
+
+    $("uploadPhotoBtn").disabled=false;
+
+  }
+
 });
 
+
+/* Session Management */
+
 (async()=>{
+
   const {data:{session}}=await db.auth.getSession();
+
   if(session?.user){
-    try{await showDashboard(session.user);}
-    catch(e){await db.auth.signOut();say("loginStatus",safeError(e));}
-  }
-  db.auth.onAuthStateChange(async(event,session)=>{
-    if(event==="PASSWORD_RECOVERY"){
-      $("loginPanel").classList.add("hidden");$("dashboard").classList.add("hidden");
-      $("recoveryPanel").classList.remove("hidden");
-    }else if(!session){
-      currentUser=null;$("dashboard").classList.add("hidden");
-      if($("recoveryPanel").classList.contains("hidden")) $("loginPanel").classList.remove("hidden");
+
+    try{
+
+      await showDashboard(session.user);
+
+    }catch(e){
+
+      await db.auth.signOut();
+
+      say("loginStatus",safeError(e));
+
     }
+
+  }
+
+  db.auth.onAuthStateChange(async(event,session)=>{
+
+    if(event==="PASSWORD_RECOVERY"){
+
+      $("loginPanel").classList.add("hidden");
+
+      $("dashboard").classList.add("hidden");
+
+      $("recoveryPanel").classList.remove("hidden");
+
+    }else if(!session){
+
+      currentUser=null;
+
+      $("dashboard").classList.add("hidden");
+
+      if($("recoveryPanel").classList.contains("hidden")){
+
+        $("loginPanel").classList.remove("hidden");
+
+      }
+
+    }
+
   });
+
 })();
+
 </script>
+
 </body>
 </html>
